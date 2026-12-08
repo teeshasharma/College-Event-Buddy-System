@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find a Buddy - College Event Buddy</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav strong {
+            font-size: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 22px;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .buddies {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .buddy-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .buddy-card h2 {
+            margin-top: 0;
+        }
+
+        .buddy-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .event {
+            font-weight: bold;
+        }
+
+        .button {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .button:hover {
+            opacity: 0.8;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #333;
+        }
+
+        @media (max-width: 650px) {
+
+            .buddies {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <strong>🎓 College Event Buddy</strong>
+
+    <div>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/events">Events</a>
+
+        <a href="/connections">Connections</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>👥 Find a Buddy</h1>
+
+    <p class="intro">
+        Find students who are attending the same college events as you.
+    </p>
+
+
+    {% if buddies %}
+
+        <div class="buddies">
+
+            {% for buddy in buddies %}
+
+            <div class="buddy-card">
+
+                <h2>👤 {{ buddy["name"] }}</h2>
+
+                <p>
+                    <strong>Department:</strong>
+                    {{ buddy["department"] }}
+                </p>
+
+                <p>
+                    <strong>Semester:</strong>
+                    {{ buddy["semester"] }}
+                </p>
+
+                <p class="event">
+                    📅 Event: {{ buddy["event_name"] }}
+                </p>
+
+                <a href="/connect/{{ buddy['id'] }}" class="button">
+                    🤝 Connect
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No buddies found yet.</h2>
+
+            <p>
+                Register for an event to find students attending the same event.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a class="back" href="/dashboard">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

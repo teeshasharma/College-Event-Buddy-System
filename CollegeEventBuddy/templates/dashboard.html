@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Event Buddy</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        .header {
+            background: #222;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .icon {
+            font-size: 40px;
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+        }
+
+        .card p {
+            color: #666;
+            min-height: 40px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 22px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .button:hover {
+            opacity: 0.8;
+        }
+
+        .logout {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 0;
+            color: #555;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🎓 College Event Buddy</h1>
+        <p>Connect • Participate • Make New Friends</p>
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome, {{ student_name }}! 👋</h2>
+            <p>What would you like to do today?</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">📅</div>
+                <h3>College Events</h3>
+                <p>Explore upcoming college events.</p>
+                <a href="/events" class="button">View Events</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">👥</div>
+                <h3>Find a Buddy</h3>
+                <p>Find students attending the same events.</p>
+                <a href="/buddy" class="button">Find a Buddy</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🤝</div>
+                <h3>My Connections</h3>
+                <p>See your event buddies.</p>
+                <a href="/connections" class="button">My Connections</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View your student information.</p>
+                <a href="/profile" class="button">My Profile</a>
+            </div>
+
+        </div>
+
+        <a href="/logout" class="logout">🚪 Logout</a>
+
+    </div>
+
+</body>
+</html>

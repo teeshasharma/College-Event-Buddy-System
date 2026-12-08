@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Connections - College Event Buddy</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav strong {
+            font-size: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 22px;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .connections {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .connection-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .connection-card h2 {
+            margin-top: 0;
+        }
+
+        .connection-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+
+            .connections {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <strong>🎓 College Event Buddy</strong>
+
+    <div>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/events">Events</a>
+
+        <a href="/buddy">Find Buddy</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>🤝 My Connections</h1>
+
+    <p class="intro">
+        Students you have connected with through college events.
+    </p>
+
+
+    {% if connections %}
+
+        <div class="connections">
+
+            {% for connection in connections %}
+
+            <div class="connection-card">
+
+                <h2>👤 {{ connection["name"] }}</h2>
+
+                <p>
+                    <strong>Department:</strong>
+                    {{ connection["department"] }}
+                </p>
+
+                <p>
+                    <strong>Semester:</strong>
+                    {{ connection["semester"] }}
+                </p>
+
+                <p>
+                    <strong>Event:</strong>
+                    {{ connection["event_name"] }}
+                </p>
+
+                <p class="status">
+                    ✅ Connected
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No connections yet.</h2>
+
+            <p>
+                Find a buddy and connect with other students attending your events.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a class="back" href="/dashboard">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>
